@@ -6,6 +6,58 @@ requires = ["setuptools>=68.2,<83", "wheel"]
 
 
 
+# START-MARKER-MANUAL-CONFIG
+# Anything from here until END-MARKER-MANUAL-CONFIG
+# will be kept by plone.meta
+
+[project]
+name = "collective.MockMailHost"
+version = "4.0.1.dev0"
+description = "Used for integration testing with Plone"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.2",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+license = "GPL-2.0-or-later"
+dynamic = ["readme"]
+requires-python = ">=3.10"
+authors = [
+    {name = "Suresh V.",email = "suresh@grafware.com"},
+]
+dependencies = [
+    "Products.CMFCore",
+    "Products.GenericSetup",
+    "Products.MailHost",
+    "Zope",
+]
+keywords = ["mock", "mailhost", "tests"]
+
+[project.entry-points."plone.autoinclude.plugin"]
+target = "plone"
+
+[project.optional-dependencies]
+test = [
+    "plone.app.testing",
+    "plone.testing",
+    "zope.component",
+]
+
+[project.urls]
+Source = "https://github.com/collective/collective.mockmailhost"
+Issues = "https://github.com/collective/collective.mockmailhost/issues"
+Changelog = "https://github.com/collective/collective.mockmailhost/blob/master/CHANGES.rst"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CHANGES.rst"]}
+# END-MARKER-MANUAL-CONFIG
+
 [tool.towncrier]
 directory = "news/"
 filename = "CHANGES.rst"
