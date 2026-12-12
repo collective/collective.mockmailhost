@@ -7,3 +7,4 @@ commit-id = "2.14.0"
 
 [tox]
 test_matrix = {"6.3" = ["*"], "6.2" = ["*"]}
+package_name = "collective.MockMailHost"
