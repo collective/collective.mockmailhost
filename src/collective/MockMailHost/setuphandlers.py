@@ -1,3 +1,4 @@
+from Acquisition import aq_base
 from Products.CMFCore.utils import getToolByName
 from Products.MailHost.interfaces import IMailHost
 
@@ -12,7 +13,7 @@ def setupVarious(context):
 def replace_mailhost(self):
     portal = getToolByName(self, "portal_url").getPortalObject()
     portal._delObject("MailHost")
-    portal._setObject("MailHost", portal.MockMailHost)
+    portal._setObject("MailHost", aq_base(portal.MockMailHost))
 
     sm = self.getSiteManager()
     sm.registerUtility(portal.MailHost, provided=IMailHost)
