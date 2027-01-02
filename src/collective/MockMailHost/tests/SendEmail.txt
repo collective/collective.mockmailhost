@@ -3,7 +3,9 @@ Using a member-posting forum
 
     >>> from Products.CMFCore.utils import getToolByName
     >>> from Products.MailHost.interfaces import IMailHost
+    >>> from Acquisition import aq_base
     >>> from zope.component import getUtility
+    >>> import transaction
 
     >>> app = layer['app']
     >>> portal = layer['portal']
@@ -30,6 +32,16 @@ Validate mailhost replacement
 
     >>> getUtility(IMailHost)
     <collective.MockMailHost.MockMailHost.MockMailHost object at ...>
+
+Persist MailHost on install (issue #14)
+---------------------------------------
+
+    >>> transaction.commit()
+    >>> stored_mailhost = portal._tree["MailHost"]
+    >>> stored_mailhost is aq_base(stored_mailhost)
+    True
+    >>> aq_base(getUtility(IMailHost)) is stored_mailhost
+    True
 
 
 Send email
